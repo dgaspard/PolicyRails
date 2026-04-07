@@ -21,8 +21,6 @@ models.Base.metadata.create_all(bind=engine)
 
 app = FastAPI(title="PolicyRail API")
 
-app.mount("/app", StaticFiles(directory="frontend", html=True), name="frontend")
-
 class GuardrailCreate(BaseModel):
     name: str
     intent: str
@@ -391,3 +389,6 @@ async def import_with_conflict_resolution(
         "skipped": skipped,
         "errors": errors
     }
+
+# Mount frontend at root - MUST be last to not interfere with API routes
+app.mount("/", StaticFiles(directory="frontend", html=True), name="frontend")
