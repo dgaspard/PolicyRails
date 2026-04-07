@@ -110,7 +110,7 @@ resource "azurerm_key_vault" "main" {
     ]
   }
 
-  depends_on = [azurerm_resource_group_role_assignment.kv]
+  depends_on = [azurerm_role_assignment.kv]
 }
 
 # User-assigned Managed Identity for Container Instance
@@ -121,7 +121,7 @@ resource "azurerm_user_assigned_identity" "main" {
 }
 
 # Role assignment for Managed Identity to access Key Vault
-resource "azurerm_resource_group_role_assignment" "kv" {
+resource "azurerm_role_assignment" "kv" {
   scope              = data.azurerm_resource_group.main.id
   role_definition_name = "Contributor"
   principal_id       = data.azurerm_client_config.current.object_id
