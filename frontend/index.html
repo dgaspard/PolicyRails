@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PolicyRail CMS</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="app-header">
+        <h1>PolicyRail</h1>
+        <p>Extract, manage, and distribute your business logic seamlessly.</p>
+    </header>
+
+    <main class="container">
+        <section class="upload-section glass-panel">
+            <h2>Upload Document</h2>
+            <div id="drop-zone" class="drop-zone">
+                <p>Drag and drop policy documents (PDF) here to automatically parse guardrails.</p>
+                <input type="file" id="file-input" accept=".pdf" hidden />
+            </div>
+            <div id="upload-status" class="status-msg"></div>
+        </section>
+
+        <section class="rules-section">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                <h2 style="margin-bottom: 0;">Extracted Guardrails</h2>
+                <div style="display: flex; gap: 1rem;">
+                    <input type="text" id="search-bar" placeholder="Search guardrails, categories..." />
+                    <button id="export-all-btn" class="btn-secondary" style="padding: 0.5rem 1.5rem;">Export All</button>
+                    <button id="import-all-btn" class="btn-secondary" style="padding: 0.5rem 1.5rem;">Import JSON</button>
+                    <input type="file" id="import-json-file" accept=".json" hidden />
+                    <button id="delete-all-btn" class="btn-danger" style="padding: 0.5rem 1.5rem;">Clear All Guardrails</button>
+                </div>
+            </div>
+            <div id="guardrails-container" class="rules-grid">
+                <!-- Guardrails dynamically inserted here -->
+            </div>
+            <div class="add-rule-card glass-panel" id="add-rule-btn">
+                <div class="add-icon">+</div>
+                <p>Add Manual Guardrail</p>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
